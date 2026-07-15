@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Investor Data Agent</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+
+<body>
+  <main class="container">
+    <h1>Investor Data Agent</h1>
+
+    <label for="query">Investor query</label>
+    <textarea id="query" rows="3" placeholder='Example: "Fintech investors in India investing $500k–$2M"'></textarea>
+
+    <div class="row">
+      <input id="maxResults" type="number" min="1" max="100" value="10" />
+        <input id="maxPages" type="number" min="1" max="10" value="1" />
+        <select id="provider">
+          <option value="crunchbase">Crunchbase</option>
+          <option value="pitchbook">PitchBook</option>
+        </select>
+        <button id="runBtn">Run</button>
+      </div>
+
+      <div id="status" class="status" aria-live="polite"></div>
+
+      <section id="results" class="results hidden">
+        <h2>Extracted records</h2>
+        <div class="meta" id="meta"></div>
+        <table class="table" id="table">
+          <thead>
+            <tr>
+              <th>Investor</th>
+              <th>Type</th>
+              <th>Stage</th>
+              <th>Location</th>
+              <th>Industry</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <a id="downloadLink" class="link hidden" href="#">Download CSV</a>
+      </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+
+</html>
