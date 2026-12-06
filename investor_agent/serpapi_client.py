@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from serpapi.google_search import GoogleSearch
+from serpapi import GoogleSearch
 
 
 @dataclass(frozen=True)
